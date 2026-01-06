@@ -20,6 +20,8 @@ export function Test ({ words }:TestProps) {
   if (onChange !== lastOnChange)
     console.log('BAD: onChange recreated')
 
+  lastOnChange = onChange;
+
   return <div>
     <input value={value} onChange={onChange} />
     <div>
