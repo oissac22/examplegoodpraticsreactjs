@@ -3,12 +3,19 @@ import type { TestProps } from "../../types";
 
 let lastOnChange:any = null;
 
-function Bad ({ words }:TestProps) {
+export function Test ({ words }:TestProps) {
   const [value, setValue] = useState<string>('');
 
   function onChange (e:ChangeEvent<HTMLInputElement>) {
     setValue(e.target.value)
   }
+
+  const values = value.replace(/ {2,}/g,'').split(' ');
+  const valid = values.reduce((result, prev) => {
+    if (words.includes(prev))
+      return true;
+    return result;
+  }, false)
 
   if (onChange !== lastOnChange)
     console.log('BAD: onChange recreated')
@@ -16,7 +23,10 @@ function Bad ({ words }:TestProps) {
   return <div>
     <input value={value} onChange={onChange} />
     <div>
-      {words.join("")}
+      {words.join(", ")}
+    </div>
+    <div>
+      {valid ? "valid" : "invalid"}
     </div>
   </div>
 }
