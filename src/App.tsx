@@ -1,12 +1,10 @@
-import { useState } from 'react'
-import { Test } from './components/bad'
+import { TestFactory1, TestFactory2 } from './components/test'
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
     <>
-      <Test words={["casa","carro"]} />
+      <TestFactory1 />
+      <TestFactory2 />
     </>
   )
 }

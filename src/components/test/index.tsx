@@ -1,9 +1,14 @@
 import { useCallback, useMemo, useState, type ChangeEvent } from "react";
-import type { TestProps } from "../../types";
+
+interface Words {
+  words: string[];
+}
+
+interface TestProps extends ReturnType<typeof useTest>, Words {}
 
 let lastOnChange:any = null;
 
-export function Test ({ words }:TestProps) {
+export function useTest ({ words }:Words) {
   const [value, setValue] = useState<string>('');
 
   const onChange = useCallback((e:ChangeEvent<HTMLInputElement>) => {
@@ -24,6 +29,10 @@ export function Test ({ words }:TestProps) {
 
   lastOnChange = onChange;
 
+  return { value, onChange, valid }
+}
+
+export function UITest ({ value, onChange, valid, words }:TestProps) {
   return <div>
     <input value={value} onChange={onChange} />
     <div>
@@ -33,4 +42,16 @@ export function Test ({ words }:TestProps) {
       {valid ? "valid" : "invalid"}
     </div>
   </div>
+}
+
+export function TestFactory1 () {
+  const words = ["casa", "carro"];
+  const props = useTest({words});
+  return <UITest {...props} words={words} />
+}
+
+export function TestFactory2 () {
+  const words = ["bola", "mola"];
+  const props = useTest({words});
+  return <UITest {...props} words={words} />
 }
