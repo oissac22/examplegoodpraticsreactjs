@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent } from "react";
+import { useCallback, useMemo, useState, type ChangeEvent } from "react";
 import type { TestProps } from "../../types";
 
 let lastOnChange:any = null;
@@ -6,19 +6,23 @@ let lastOnChange:any = null;
 export function Test ({ words }:TestProps) {
   const [value, setValue] = useState<string>('');
 
-  function onChange (e:ChangeEvent<HTMLInputElement>) {
+  const onChange = useCallback((e:ChangeEvent<HTMLInputElement>) => {
     setValue(e.target.value)
-  }
-
-  const values = value.replace(/ {2,}/g,'').split(' ');
-  const valid = values.reduce((result, prev) => {
-    if (words.includes(prev))
-      return true;
-    return result;
-  }, false)
+  }, [])
+  
+  const valid = useMemo(() => {
+    const values = value.replace(/ {2,}/g,'').split(' ');
+    return values.reduce((result, prev) => {
+      if (words.includes(prev))
+        return true;
+      return result;
+    }, false)
+  }, [value])
 
   if (onChange !== lastOnChange)
-    console.log('BAD: onChange recreated')
+    console.log('BAD: onChange recreated');
+
+  lastOnChange = onChange;
 
   return <div>
     <input value={value} onChange={onChange} />
